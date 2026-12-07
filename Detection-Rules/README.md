@@ -162,7 +162,7 @@ Click on the '🔎' hotlink to plug the query right into your Advanced Hunting Q
 
 **Recommended actions:** Investigate the origin of the RMM software, and reach out to the end user to gather more information. Update the detection rule if the use case is legitimate and will be reoccurring to reduce false positives.
 
-### [🔎](https://security.microsoft.com/v2/advanced-hunting?query=H4sIAAAAAAAAA42U22rbQBCG57rQd3DcQGxQkp4DKYYUnItAKKWNr0IJqqQmTmxJWNs4gTx8v_0lq0pryWbZ0xz-2ZmdmZkl5qxnv21hM7uxkFNh36BGzFS8EXPA7YFbglyK1MxiVsccWM76CCVjj-2qwjpGq0BiYVM0rm3I_dJOrI8Vx8jhHtsh47ntA_afOiWcI-iHoGa2BGVlo4AWsd5jLRPd20ig9u0HdpbcHZr-3b-QWNhcrx3Bd_Kjz3uG9tJe2JPkb-RZwnm9Nz3bkTchN8fpr4W-vWKukHL4md0qfq4VbSW9imkKr1dHtIx4Lls-CleVr22RHrbgndm4wnJoTPWbg9rKpb0mVkMLpN37b4wll9hnNGL2uIEVVzwH6py9ifqmE3VCbp03kJoZ0kR5uwXKd8k65cpmxHediBf8pf__sM74Lqz3G7BC5Ld504dOnOd1cS79uy1QP3ai-trOVRNlNW_GOxLe-gzfR2KprGzL9UB1v1fj7YH2SWhjMO6x5zvNF2XTUu-6s1PoZfcparu3VQ5396pMErvwEyrf0UE8fw7dezupankkn3fl7bX60UGVU211fFFletkD5vCDf7ImUM00PQqlEagSU_WLqSTLCH-VhUiYBVUWMTI88n5MwE-lWb4qaGRV0JoZwZrf_QN39aNc4AUAAA&timeRangeId=week) [URLhaus Reported Network Connection](URLhausNetworkEvents.kusto)
+### [🔎](https://security.microsoft.com/v2/advanced-hunting?query=H4sIAAAAAAAC_41U0WrbQBDc50D_wfihnEBx2jw6mLbQlBZKKanzlBSjKhdHiXwOOrlOIB-f2TlJOVGJFCNLuze3Ozu7d6VYqWUiuWxlI_dS8V2Ih_9KPtPKYDt4JrLAY7DygD0WWIe1ErgMdoaVGD8H1sNf0VpLCnspN7At8Ut5RD47iDuVv7CusOrAbBjzBd8Vvb-AsE3GwEVrKsDEEvkdvtdwCXwX8lGmYFjjd48dcznCzxGVwVPIrNHpqLGP8fWB-2vs2yLqYkTJt51KnugVnlD_QnbAlkBcY0dF_WrG8VBhKr_BbI84mkHV76OmHU4rLaCN47qN9DmDldOr_FTFHStO5ETeyAG6Zqm3Kv2D7PZE37EPqliNOIp8Ipcb9t4yn2c-VVJr1poM820a7zlrS7rd7ew4cJnIV6A852_BaNf4De0P8-moXzuL06Y_ofK6idROiAGbjPVbaB0UHmY261gkI5E8YpXsgHll9d_4KZkqywTz9Q7dTBrfvOcbU0hn9w-ssjt_fTYV53fV4A0n-BI1vahS4tmzYyaqtGUxI4s29wb9PiQDVS8w-Ma3-kL-iitreAy4axTVWb2P4FGSyZrTanrs9YQd4jnmlzKbdGdgy74X7PCYEvHd0iqh9ec8CauIhekx8lQrJ9-YT9qrLSW79yO63CJ3yHvHt54jfTvq-r-355YRYm8bP-y85TmteU-GW8lz4jXy2O2ZMmJ8frPu3tPqCt5wGf-1Lz-ZKWdsL5_wpdx3VP4cER13Ds9xzHzolh6-lZ8BBkWxMWIGAAA&timeRangeId=week) [Compromised Domain Network Connection](CompromisedDomainNetworkEvents.kusto)
 
 **Severity:** High
 
@@ -170,7 +170,7 @@ Click on the '🔎' hotlink to plug the query right into your Advanced Hunting Q
 
 **MITRE techniques:** N/A
 
-**Description:** An endpoint has contacted a URL that has been reported as malicious to UrlHaus.
+**Description:** An endpoint has contacted a domain on the NetAPI compromised domain feed (malware domains held by sinkhole name servers, domains related to confirmed phishing, and phishing domains confirmed by CERT Polska). The domain and its subdomains match. The feed is rebuilt daily and free to use (CC BY 4.0): https://netapi.com/compromised-urls/
 
 **Recommended actions:** Investigate the cause of the activity and look for related events.
 

@@ -1,0 +1,9 @@
+let compromisedDomains = (externaldata(Domain: string, ThreatType: string, Evidence: string, FirstSeen: datetime, LastSeen: datetime) [@"https://netapi.com/api2/?method=compromised&dataset_type=url&format=csv"] with (format="csv", ignoreFirstRecord=true));
+DeviceNetworkEvents
+| where isnotempty(RemoteUrl)
+| extend Host = iff(RemoteUrl contains "://", tostring(parse_url(RemoteUrl).Host), tostring(split(tostring(split(RemoteUrl, "/")[0]), ":")[0]))
+| extend Labels = split(trim_end(@"\.", tolower(Host)), ".")
+| mv-expand Index = range(0, array_length(Labels) - 2) to typeof(int)
+| extend Domain = strcat_array(array_slice(Labels, Index, -1), ".")
+| join kind=inner compromisedDomains on Domain
+| project Timestamp, ThreatType, DeviceName, InitiatingProcessAccountUpn, RemoteUrl, Domain, Evidence, FirstSeen
